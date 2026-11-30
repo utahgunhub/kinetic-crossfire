@@ -194,27 +194,6 @@ const Index = () => {
                 </div>
               </div>
 
-              <div className="rounded-2xl overflow-hidden border border-tactical-green-dim/30 bg-tactical-surface/70 flex flex-col h-full">
-                <img
-                  src={publicEnemyHat.images[0].src}
-                  alt={publicEnemyHat.images[0].alt}
-                  className="w-full h-72 object-cover bg-white"
-                />
-                <div className="p-8 flex flex-col flex-1">
-                  <p className="text-sm uppercase tracking-[0.3em] text-tactical-green mb-3">Apparel & Accessories</p>
-                  <h3 className="text-3xl font-bold text-foreground mb-3">Gun Mats & Apparel</h3>
-                  <p className="text-muted-foreground mb-6 leading-relaxed flex-1">
-                    Thompson gun mats, caps, and other gear—including The Desert Rat, The GI,
-                    Public Enemy, and Chicago Typewriter caps.
-                  </p>
-                  <Link to="/shop/apparel">
-                    <TacticalButton variant="secondary" size="lg" className="w-full">
-                      Shop Apparel
-                    </TacticalButton>
-                  </Link>
-                </div>
-              </div>
-
               {upgradedSearBlock && (
                 <div className="rounded-2xl overflow-hidden border border-tactical-green-dim/30 bg-tactical-surface/70 flex flex-col h-full">
                   <img
@@ -245,6 +224,27 @@ const Index = () => {
                   </div>
                 </div>
               )}
+
+              <div className="rounded-2xl overflow-hidden border border-tactical-green-dim/30 bg-tactical-surface/70 flex flex-col h-full">
+                <img
+                  src={publicEnemyHat.images[0].src}
+                  alt={publicEnemyHat.images[0].alt}
+                  className="w-full h-72 object-cover bg-white"
+                />
+                <div className="p-8 flex flex-col flex-1">
+                  <p className="text-sm uppercase tracking-[0.3em] text-tactical-green mb-3">Apparel & Accessories</p>
+                  <h3 className="text-3xl font-bold text-foreground mb-3">Gun Mats & Apparel</h3>
+                  <p className="text-muted-foreground mb-6 leading-relaxed flex-1">
+                    Thompson gun mats, caps, and other gear—including The Desert Rat, The GI,
+                    Public Enemy, and Chicago Typewriter caps.
+                  </p>
+                  <Link to="/shop/apparel">
+                    <TacticalButton variant="secondary" size="lg" className="w-full">
+                      Shop Apparel
+                    </TacticalButton>
+                  </Link>
+                </div>
+              </div>
 
               {annihilatorProduct && (
                 <div className="rounded-2xl overflow-hidden border border-tactical-green-dim/30 bg-tactical-surface/70 flex flex-col h-full">

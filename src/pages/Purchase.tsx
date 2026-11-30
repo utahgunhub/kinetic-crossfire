@@ -159,35 +159,6 @@ const Purchase = () => {
                 </div>
               </div>
 
-              <div className="bg-tactical-dark rounded-2xl border border-tactical-green-dim/30 overflow-hidden flex flex-col">
-                <img
-                  src={publicEnemyHat.images[0].src}
-                  alt={publicEnemyHat.images[0].alt}
-                  className="w-full h-80 object-cover bg-white"
-                />
-                <div className="p-8 flex flex-col flex-grow">
-                  <p className="text-sm uppercase tracking-[0.35em] text-tactical-green mb-3">Apparel & Accessories</p>
-                  <div className="flex items-center gap-3 flex-wrap mb-3">
-                    <h2 className="text-3xl font-bold text-foreground">Gun Mats & Apparel</h2>
-                    {apparelOnSale && <SaleBadge />}
-                  </div>
-                  <p className="text-muted-foreground mb-6 leading-relaxed">
-                    Thompson gun mats, caps, and other gear—including The Desert Rat, The GI,
-                    Public Enemy, and Chicago Typewriter caps.
-                  </p>
-                  <div className="flex items-center gap-3 mb-6 flex-wrap">
-                    <span className="text-3xl font-bold text-tactical-green">
-                      From ${lowestApparelPrice.toFixed(2)}
-                    </span>
-                  </div>
-                  <Link to="/shop/apparel" className="mt-auto">
-                    <TacticalButton variant="secondary" size="lg" className="w-full text-lg py-4">
-                      Shop Apparel
-                    </TacticalButton>
-                  </Link>
-                </div>
-              </div>
-
               {upgradedSearBlock && (
                 <div className="bg-tactical-dark rounded-2xl border border-tactical-green-dim/30 overflow-hidden flex flex-col">
                   <img
@@ -228,6 +199,35 @@ const Purchase = () => {
                   </div>
                 </div>
               )}
+
+              <div className="bg-tactical-dark rounded-2xl border border-tactical-green-dim/30 overflow-hidden flex flex-col">
+                <img
+                  src={publicEnemyHat.images[0].src}
+                  alt={publicEnemyHat.images[0].alt}
+                  className="w-full h-80 object-cover bg-white"
+                />
+                <div className="p-8 flex flex-col flex-grow">
+                  <p className="text-sm uppercase tracking-[0.35em] text-tactical-green mb-3">Apparel & Accessories</p>
+                  <div className="flex items-center gap-3 flex-wrap mb-3">
+                    <h2 className="text-3xl font-bold text-foreground">Gun Mats & Apparel</h2>
+                    {apparelOnSale && <SaleBadge />}
+                  </div>
+                  <p className="text-muted-foreground mb-6 leading-relaxed">
+                    Thompson gun mats, caps, and other gear—including The Desert Rat, The GI,
+                    Public Enemy, and Chicago Typewriter caps.
+                  </p>
+                  <div className="flex items-center gap-3 mb-6 flex-wrap">
+                    <span className="text-3xl font-bold text-tactical-green">
+                      From ${lowestApparelPrice.toFixed(2)}
+                    </span>
+                  </div>
+                  <Link to="/shop/apparel" className="mt-auto">
+                    <TacticalButton variant="secondary" size="lg" className="w-full text-lg py-4">
+                      Shop Apparel
+                    </TacticalButton>
+                  </Link>
+                </div>
+              </div>
 
               {annihilatorProduct && (
                 <div className="bg-tactical-dark rounded-2xl border border-tactical-green-dim/30 overflow-hidden flex flex-col">
