@@ -14,6 +14,7 @@ const Purchase = () => {
   const thompsonProduct = getProductById("thompson-blow-back-trigger");
   const thompsonChargingHandle = getProductById("thompson-charging-handle");
   const thompsonTopChargingHandle = getProductById("thompson-top-charging-handle");
+  const upgradedSearBlock = getProductById("upgraded-sear-block");
   const gunMat = getProductById("thompson-gun-mat");
   const publicEnemyHat = getProductById("public-enemy-hat");
   const annihilatorProduct = getProductById("annihilator");
@@ -25,6 +26,7 @@ const Purchase = () => {
           "thompson-blow-back-trigger",
           "thompson-charging-handle",
           "thompson-top-charging-handle",
+          "upgraded-sear-block",
           "annihilator",
         ].includes(product.id) && product.category !== "apparel"
     )
@@ -53,7 +55,7 @@ const Purchase = () => {
               Thompson Parts & Apparel
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
-              Forced reset triggers, charging handles, gun mats, and caps built for the Thompson platform.
+              Forced reset triggers, charging handles, sear blocks, gun mats, and caps built for the Thompson platform.
             </p>
           </div>
         </div>
@@ -170,8 +172,8 @@ const Purchase = () => {
                     {apparelOnSale && <SaleBadge />}
                   </div>
                   <p className="text-muted-foreground mb-6 leading-relaxed">
-                    Thompson gun mats, caps, and other gear—including the Public Enemy ball cap and
-                    Chicago Typewriter cap.
+                    Thompson gun mats, caps, and other gear—including The Desert Rat, The GI,
+                    Public Enemy, and Chicago Typewriter caps.
                   </p>
                   <div className="flex items-center gap-3 mb-6 flex-wrap">
                     <span className="text-3xl font-bold text-tactical-green">
@@ -185,6 +187,82 @@ const Purchase = () => {
                   </Link>
                 </div>
               </div>
+
+              {upgradedSearBlock && (
+                <div className="bg-tactical-dark rounded-2xl border border-tactical-green-dim/30 overflow-hidden flex flex-col">
+                  <img
+                    src={upgradedSearBlock.images[0].src}
+                    alt={upgradedSearBlock.images[0].alt}
+                    className="w-full h-80 object-cover bg-white"
+                  />
+                  <div className="p-8 flex flex-col flex-grow">
+                    <p className="text-sm uppercase tracking-[0.35em] text-tactical-green mb-3">Thompson Platform</p>
+                    <div className="flex items-center gap-3 flex-wrap mb-3">
+                      <h2 className="text-3xl font-bold text-foreground">{upgradedSearBlock.name}</h2>
+                      {!isDealer && isProductOnSale(upgradedSearBlock) && <SaleBadge />}
+                    </div>
+                    {upgradedSearBlock.inStock === false && (
+                      <span className="inline-block mb-3 px-3 py-1 rounded-full border border-red-500/30 bg-red-500/10 text-red-400 text-xs font-semibold uppercase tracking-wider">
+                        {getStockStatusLabel(upgradedSearBlock)}
+                      </span>
+                    )}
+                    <p className="text-muted-foreground mb-6 leading-relaxed">
+                      {upgradedSearBlock.description}
+                    </p>
+                    <div className="flex items-center gap-3 mb-6 flex-wrap">
+                      <SalePrice
+                        price={upgradedSearBlock.price}
+                        originalPrice={!isDealer ? upgradedSearBlock.originalPrice : undefined}
+                        size="md"
+                      />
+                    </div>
+                    <Link to={`/product/${upgradedSearBlock.id}`} className="mt-auto">
+                      <TacticalButton
+                        variant={upgradedSearBlock.inStock === false ? "secondary" : "primary"}
+                        size="lg"
+                        className="w-full text-lg py-4"
+                      >
+                        {upgradedSearBlock.inStock === false ? "View Product" : "View Sear Block"}
+                      </TacticalButton>
+                    </Link>
+                  </div>
+                </div>
+              )}
+
+              {annihilatorProduct && (
+                <div className="bg-tactical-dark rounded-2xl border border-tactical-green-dim/30 overflow-hidden flex flex-col">
+                  <img
+                    src={annihilatorProduct.images[0].src}
+                    alt={annihilatorProduct.images[0].alt}
+                    className="w-full h-80 object-cover object-top grayscale-[30%]"
+                    style={{
+                      objectPosition: annihilatorProduct.images[0].objectPosition ?? "center",
+                    }}
+                  />
+                  <div className="p-8 flex flex-col flex-grow">
+                    <p className="text-sm uppercase tracking-[0.35em] text-tactical-green mb-3">
+                      Custom Build
+                    </p>
+                    <h2 className="text-3xl font-bold text-foreground mb-3">
+                      {annihilatorProduct.name}
+                    </h2>
+                    <p className="text-muted-foreground mb-6 leading-relaxed">
+                      John Thompson&apos;s original design, custom built to order. Contact us for
+                      pricing and details.
+                    </p>
+                    <div className="flex items-center gap-3 mb-6 flex-wrap">
+                      <span className="text-2xl font-bold text-tactical-green">
+                        Contact for Pricing
+                      </span>
+                    </div>
+                    <Link to={`/product/${annihilatorProduct.id}`} className="mt-auto">
+                      <TacticalButton variant="secondary" size="lg" className="w-full text-lg py-4">
+                        View Annihilator
+                      </TacticalButton>
+                    </Link>
+                  </div>
+                </div>
+              )}
             </div>
 
             {extraProducts.length > 0 && (
@@ -230,40 +308,6 @@ const Purchase = () => {
                     </div>
                   </div>
                 ))}
-              </div>
-            )}
-
-            {annihilatorProduct && (
-              <div className="mt-16">
-                <div className="max-w-3xl mx-auto">
-                  <div className="bg-tactical-dark/80 rounded-2xl border border-tactical-green-dim/20 overflow-hidden flex flex-col md:flex-row">
-                    <img
-                      src={annihilatorProduct.images[0].src}
-                      alt={annihilatorProduct.images[0].alt}
-                      className="w-full md:w-72 h-64 md:h-auto object-cover object-top grayscale-[30%]"
-                      style={{
-                        objectPosition: annihilatorProduct.images[0].objectPosition ?? "center",
-                      }}
-                    />
-                    <div className="p-8 flex flex-col flex-grow">
-                      <p className="text-xs uppercase tracking-[0.35em] text-muted-foreground mb-2">
-                        Custom Build
-                      </p>
-                      <h2 className="text-2xl font-bold text-foreground mb-3">
-                        {annihilatorProduct.name}
-                      </h2>
-                      <p className="text-sm text-muted-foreground mb-6 leading-relaxed flex-grow">
-                        John Thompson&apos;s original design, custom built to order. Contact us for
-                        pricing and details.
-                      </p>
-                      <Link to={`/product/${annihilatorProduct.id}`} className="mt-auto">
-                        <TacticalButton variant="secondary" size="lg" className="w-full text-lg py-4">
-                          View Annihilator
-                        </TacticalButton>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
               </div>
             )}
           </div>

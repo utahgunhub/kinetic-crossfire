@@ -24,9 +24,12 @@ async function run() {
   assert.strictEqual(resolveItemPrice({ productId: 'thompson-blow-back-trigger', quantity: 1 }), 275);
   assert.strictEqual(resolveItemPrice({ productId: 'thompson-charging-handle', quantity: 1 }), 38);
   assert.strictEqual(resolveItemPrice({ productId: 'thompson-top-charging-handle', quantity: 1 }), 40);
+  assert.strictEqual(resolveItemPrice({ productId: 'upgraded-sear-block', quantity: 1 }), 62);
   assert.strictEqual(resolveItemPrice({ productId: 'thompson-gun-mat', quantity: 1 }), 36);
   assert.strictEqual(resolveItemPrice({ productId: 'chicago-typewriter-cap', quantity: 1 }), 32);
   assert.strictEqual(resolveItemPrice({ productId: 'public-enemy-hat', quantity: 1 }), 32);
+  assert.strictEqual(resolveItemPrice({ productId: 'desert-rat-hat', quantity: 1 }), 32);
+  assert.strictEqual(resolveItemPrice({ productId: 'the-gi-hat', quantity: 1 }), 32);
   assert.strictEqual(getSalePrice(275, 'thompson-blow-back-trigger'), undefined);
 
   // 3. Regular retail checkout totals (no coupon)

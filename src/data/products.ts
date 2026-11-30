@@ -166,6 +166,45 @@ export const products: Product[] = [
     isKineticCrossfireProduct: true
   },
   {
+    id: "upgraded-sear-block",
+    name: "Upgraded Sear Block",
+    category: "thompson",
+    price: 62,
+    description: "Heat-treated, USA-made sear block with an increased front ledge length to serve as a drop-in solution for trigger lifter slippage issues.",
+    detailedDescription: "An upgraded sear block made in the USA and heat treated to increase durability and longevity. It also features an increased front ledge length to work as a drop in solution for guns that have trigger lifter slippage issues. This sear is compatible with guns in their stock configuration as well as with the forced reset kit.",
+    images: [
+      { src: "/sear-block/sear-block-1.jpg", alt: "Upgraded Sear Block - Product Packaging" },
+      { src: "/sear-block/sear-block-2.jpg", alt: "Upgraded Sear Block - Side Angle View" },
+      { src: "/sear-block/sear-block-3.jpg", alt: "Upgraded Sear Block - Front Ledge View" },
+      { src: "/sear-block/sear-block-4.jpg", alt: "Upgraded Sear Block - Top Angle View" },
+      { src: "/sear-block/sear-block-5.jpg", alt: "Upgraded Sear Block - Profile View" }
+    ],
+    features: [
+      "Heat-treated construction for increased durability and longevity",
+      "Increased front ledge length acts as a drop-in solution for trigger lifter slippage",
+      "Compatible with stock Thompson configurations and the forced reset kit",
+      "Made in the USA"
+    ],
+    compatibility: {
+      compatibleWith: [
+        "Thompson firearms in stock configuration",
+        "Thompson firearms equipped with the forced reset kit"
+      ],
+      usageNotes: [
+        "Drop-in solution for guns experiencing trigger lifter slippage issues",
+        "Confirm proper function check after installation"
+      ]
+    },
+    specifications: {
+      "Platform": "Thompson",
+      "Compatibility": "Stock configuration and forced reset kit",
+      "Treatment": "Heat treated",
+      "Origin": "Made in the USA"
+    },
+    manufacturer: "Kinetic Crossfire",
+    isKineticCrossfireProduct: true
+  },
+  {
     id: "thompson-gun-mat",
     name: "Thompson Machine Carbine Gun Mat",
     category: "apparel",
@@ -245,6 +284,64 @@ export const products: Product[] = [
       "Material": "Cotton",
       "Closure": "Adjustable strap with brass fitting",
       "Logo": "Red and black stitch"
+    },
+    manufacturer: "Kinetic Crossfire",
+    isKineticCrossfireProduct: true
+  },
+  {
+    id: "desert-rat-hat",
+    name: "The Desert Rat",
+    category: "apparel",
+    price: 32,
+    description: "Tan '47 classic clean up ball cap with a black stitched logo. Machine washable with an adjustable brass fitting.",
+    detailedDescription: "If you need a new range hat, then become a desert rat. This is a tan, '47 classic clean up style, machine washable cap with an adjustable brass fitting. A black stitched logo means it won't crack, fade or peel like vinyl or ink.",
+    images: [
+      { src: "/desert-rat-hat/desert-rat-hat-3.jpg", alt: "The Desert Rat - Front View" },
+      { src: "/desert-rat-hat/desert-rat-hat-2.jpg", alt: "The Desert Rat - Three-Quarter View" },
+      { src: "/desert-rat-hat/desert-rat-hat-1.jpg", alt: "The Desert Rat - Back View" }
+    ],
+    features: [
+      "'47 classic clean up adjustable ball cap",
+      "Black stitched logo and Kinetic Crossfire back embroidery",
+      "Won't crack, fade, or peel like vinyl or ink",
+      "Machine washable",
+      "Adjustable strap with brass fitting"
+    ],
+    specifications: {
+      "Style": "'47 Classic Clean Up",
+      "Color": "Tan",
+      "Material": "Cotton",
+      "Closure": "Adjustable strap with brass fitting",
+      "Logo": "Embroidered black stitch"
+    },
+    manufacturer: "Kinetic Crossfire",
+    isKineticCrossfireProduct: true
+  },
+  {
+    id: "the-gi-hat",
+    name: "The GI",
+    category: "apparel",
+    price: 32,
+    description: "All American, GI themed '47 classic clean up ball cap with a stitched logo. Machine washable with an adjustable brass fitting.",
+    detailedDescription: "An all American, GI themed ball cap. With a stitched logo it can be thrown in the wash without cracking, fading or peeling like vinyl or ink. This is a '47 classic clean up and has an adjustable brass fitting.",
+    images: [
+      { src: "/the-gi-hat/the-gi-hat-3.jpg", alt: "The GI - Front View" },
+      { src: "/the-gi-hat/the-gi-hat-2.jpg", alt: "The GI - Three-Quarter View" },
+      { src: "/the-gi-hat/the-gi-hat-1.jpg", alt: "The GI - Back View" }
+    ],
+    features: [
+      "'47 classic clean up adjustable ball cap",
+      "Stitched American flag, Thompson silhouette, and Kinetic Crossfire back embroidery",
+      "Won't crack, fade, or peel like vinyl or ink",
+      "Machine washable",
+      "Adjustable strap with brass fitting"
+    ],
+    specifications: {
+      "Style": "'47 Classic Clean Up",
+      "Color": "Dark Green",
+      "Material": "Cotton",
+      "Closure": "Adjustable strap with brass fitting",
+      "Logo": "Embroidered stitch"
     },
     manufacturer: "Kinetic Crossfire",
     isKineticCrossfireProduct: true
